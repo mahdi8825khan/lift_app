@@ -3,22 +3,16 @@ import { MadeWithDyad } from '@/components/made-with-dyad';
 import ChatList from '@/components/ChatList';
 import ChatWindow from '@/components/ChatWindow';
 import { UserProfile } from '@/types/supabase';
-import { useSupabase } from '@/components/SessionContextProvider';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useUser } from '@/hooks/use-user'; // Import useUser to get current user's role
-import { showError } from '@/utils/toast';
+import { useUser } from '@/hooks/use-user';
 
 const Chat = () => {
   const [selectedChatPartner, setSelectedChatPartner] = useState<UserProfile | null>(null);
-  const { userProfile, isLoading: userProfileLoading } = useUser();
-  const currentUserRole = userProfile?.role;
+  const { isLoading: userProfileLoading } = useUser();
 
   const handleSelectChat = (partner: UserProfile) => {
-    if (currentUserRole === 'user' && (partner.role === 'volunteer' || partner.role === 'therapist')) {
-      setSelectedChatPartner(partner);
-    } else {
-      showError("You can only chat with volunteers or therapists.");
-    }
+    // Allow selecting any partner from the conversation list
+    setSelectedChatPartner(partner);
   };
 
   if (userProfileLoading) {
@@ -40,7 +34,7 @@ const Chat = () => {
         <div className="w-full md:w-1/3">
           <Card className="h-full">
             <CardHeader>
-              <CardTitle>Available Chat Partners</CardTitle>
+              <CardTitle>Your Conversations</CardTitle>
             </CardHeader>
             <CardContent className="h-[calc(100%-80px)] overflow-y-auto">
               <ChatList onSelectChat={handleSelectChat} />
@@ -53,7 +47,7 @@ const Chat = () => {
           ) : (
             <Card className="h-full flex items-center justify-center">
               <CardContent className="text-center text-gray-600 dark:text-gray-300">
-                <p className="text-xl font-semibold">Select a partner to start chatting.</p>
+                <p className="text-xl font-semibold">Select a conversation to continue.</p>
               </CardContent>
             </Card>
           )}

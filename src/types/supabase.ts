@@ -152,3 +152,8 @@ export interface Database {
 export type UserProfile = Database['public']['Tables']['users']['Row'];
 export type Post = Database['public']['Tables']['posts']['Row'];
 export type Message = Database['public']['Tables']['messages']['Row'];
+
+// New type for chat list items to include the last message
+export type ChatListItem = UserProfile & {
+  lastMessage?: Message;
+};
