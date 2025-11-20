@@ -29,18 +29,13 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatPartner, onBack }) => {
       const { data, error } = await supabase
         .from('messages')
         .select('*')
-        .or(`(sender_id.eq.${currentUser.id},receiver_id.eq.${currentUser.id})`)
-        .or(`(sender_id.eq.${chatPartner.id},receiver_id.eq.${chatPartner.id})`)
+        .or(`(sender_id.eq.${currentUser.id}.and.receiver_id.eq.${chatPartner.id}),(sender_id.eq.${chatPartner.id}.and.receiver_id.eq.${currentUser.id})`)
         .order('created_at', { ascending: true });
 
       if (error) {
         throw error;
       }
-      return data.filter(
-        (msg) =>
-          (msg.sender_id === currentUser.id && msg.receiver_id === chatPartner.id) ||
-          (msg.sender_id === chatPartner.id && msg.receiver_id === currentUser.id)
-      );
+      return data;
     },
     enabled: !!currentUser && !!chatPartner.id,
   });
@@ -78,15 +73,16 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatPartner, onBack }) => {
   useEffect(() => {
     if (!currentUser || !chatPartner.id) return;
 
+    // Listen for new messages relevant to this specific chat
     const channel = supabase
-      .channel(`chat_${currentUser.id}_${chatPartner.id}`)
+      .channel(`chat_room_${currentUser.id}_${chatPartner.id}`) // Unique channel name for this chat
       .on(
         'postgres_changes',
         {
           event: 'INSERT',
           schema: 'public',
           table: 'messages',
-          filter: `sender_id=eq.${chatPartner.id}.and.receiver_id=eq.${currentUser.id}`,
+          filter: `(sender_id=eq.${chatPartner.id}.and.receiver_id=eq.${currentUser.id})`,
         },
         (payload) => {
           queryClient.invalidateQueries({ queryKey: ['messages', currentUser.id, chatPartner.id] });
@@ -98,7 +94,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatPartner, onBack }) => {
           event: 'INSERT',
           schema: 'public',
           table: 'messages',
-          filter: `sender_id=eq.${currentUser.id}.and.receiver_id=eq.${chatPartner.id}`,
+          filter: `(sender_id=eq.${currentUser.id}.and.receiver_id=eq.${chatPartner.id})`,
         },
         (payload) => {
           queryClient.invalidateQueries({ queryKey: ['messages', currentUser.id, chatPartner.id] });
