@@ -1,42 +1,75 @@
 import { MadeWithDyad } from "@/components/made-with-dyad";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
+import { PlusCircle } from "lucide-react";
+import PostForm from "@/components/PostForm";
+import PostCard from "@/components/PostCard";
+import { useSupabase } from "@/components/SessionContextProvider";
+import { useQuery } from "@tanstack/react-query";
+import { Post } from "@/types/supabase";
+import { showError } from "@/utils/toast";
+import { useState } from "react";
 
 const Feed = () => {
+  const { supabase } = useSupabase();
+  const [isPostFormOpen, setIsPostFormOpen] = useState(false);
+
+  const { data: posts, isLoading, error, refetch } = useQuery<Post[]>({
+    queryKey: ['posts'],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('posts')
+        .select('*, users(username, avatar_url)')
+        .order('created_at', { ascending: false });
+      if (error) {
+        throw error;
+      }
+      return data as (Post & { users?: { username: string | null; avatar_url: string | null } })[];
+    },
+  });
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto py-8 text-center text-gray-600 dark:text-gray-300">
+        Loading feed...
+      </div>
+    );
+  }
+
+  if (error) {
+    showError(`Error loading posts: ${error.message}`);
+    return (
+      <div className="container mx-auto py-8 text-center text-red-500">
+        Failed to load posts.
+      </div>
+    );
+  }
+
   return (
     <div className="container mx-auto py-8">
       <h1 className="text-4xl font-bold text-center mb-8 text-gray-900 dark:text-white">LIFT Feed</h1>
       <p className="text-center text-lg text-gray-600 dark:text-gray-300 mb-12">
-        Welcome to your personalized feed. Posts from various users will appear here!
+        Welcome to your personalized feed. Share your thoughts and connect with others!
       </p>
 
-      {/* Placeholder for posts */}
+      <div className="flex justify-center mb-8">
+        <Dialog open={isPostFormOpen} onOpenChange={setIsPostFormOpen}>
+          <DialogTrigger asChild>
+            <Button className="flex items-center gap-2">
+              <PlusCircle className="h-5 w-5" /> Add New Post
+            </Button>
+          </DialogTrigger>
+          <PostForm onPostCreated={refetch} onClose={() => setIsPostFormOpen(false)} />
+        </Dialog>
+      </div>
+
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Example Post 1</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <img src="/placeholder.svg" alt="Placeholder" className="w-full h-48 object-cover rounded-md mb-4" />
-            <p className="text-gray-700 dark:text-gray-200">This is an example post content. Imagine beautiful images and inspiring messages here!</p>
-            <div className="flex justify-between items-center mt-4 text-sm text-gray-500 dark:text-gray-400">
-              <span>Posted by: User1</span>
-              <span>0 Likes</span>
-            </div>
-          </CardContent>
-        </Card>
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>Example Post 2</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <img src="/placeholder.svg" alt="Placeholder" className="w-full h-48 object-cover rounded-md mb-4" />
-            <p className="text-gray-700 dark:text-gray-200">Another great post to inspire and connect with others in the community.</p>
-            <div className="flex justify-between items-center mt-4 text-sm text-gray-500 dark:text-gray-400">
-              <span>Posted by: User2</span>
-              <span>0 Likes</span>
-            </div>
-          </CardContent>
-        </Card>
+        {posts?.map((post) => (
+          <PostCard key={post.id} post={post} />
+        ))}
+        {posts?.length === 0 && (
+          <p className="col-span-full text-center text-gray-600 dark:text-gray-300">No posts yet. Be the first to share!</p>
+        )}
       </div>
 
       <MadeWithDyad />
