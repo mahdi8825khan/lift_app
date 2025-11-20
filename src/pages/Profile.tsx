@@ -6,11 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Dialog, DialogTrigger } from '@/components/ui/dialog';
 import EditProfileForm from '@/components/EditProfileForm';
+import CreateProfileForm from '@/components/CreateProfileForm'; // New import
 import { useSupabase } from '@/components/SessionContextProvider';
 import { showError, showSuccess } from '@/utils/toast';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Post } from '@/types/supabase';
-import PostCard from '@/components/PostCard'; // Re-using PostCard for user's posts
+import PostCard from '@/components/PostCard';
 import { Trash2, Edit } from 'lucide-react';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from '@/components/ui/alert-dialog';
 
@@ -19,6 +20,7 @@ const Profile = () => {
   const { supabase } = useSupabase();
   const queryClient = useQueryClient();
   const [isEditProfileOpen, setIsEditProfileOpen] = useState(false);
+  const [isCreateProfileOpen, setIsCreateProfileOpen] = useState(false); // New state for create profile dialog
 
   const handleSignOut = async () => {
     const { error } = await supabase.auth.signOut();
@@ -69,12 +71,37 @@ const Profile = () => {
     );
   }
 
-  if (!userProfile) {
+  // If user is logged in but profile is not found, prompt to create one
+  if (!userProfile && session?.user) {
     return (
-      <div className="container mx-auto py-8 text-center text-red-500">
-        User profile not found. Please log in.
+      <div className="container mx-auto py-8 text-center flex flex-col items-center justify-center min-h-[calc(100vh-100px)]">
+        <h1 className="text-4xl font-bold mb-4 text-gray-900 dark:text-white">Welcome!</h1>
+        <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
+          It looks like you don't have a profile yet. Let's create one!
+        </p>
+        <Dialog open={isCreateProfileOpen} onOpenChange={setIsCreateProfileOpen}>
+          <DialogTrigger asChild>
+            <Button>Create My Profile</Button>
+          </DialogTrigger>
+          <CreateProfileForm
+            onProfileCreated={() => {
+              refetchProfile(); // Refetch profile after creation
+              setIsCreateProfileOpen(false);
+            }}
+            onClose={() => setIsCreateProfileOpen(false)}
+          />
+        </Dialog>
+        <div className="mt-8">
+          <Button variant="destructive" onClick={handleSignOut}>Sign Out</Button>
+        </div>
+        <MadeWithDyad />
       </div>
     );
+  }
+
+  // If not loading and no session/userProfile (meaning not logged in), this case should be handled by SessionContextProvider redirecting to /login
+  if (!userProfile && !session?.user) {
+    return null;
   }
 
   return (
