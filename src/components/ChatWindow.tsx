@@ -26,10 +26,11 @@ const ChatWindow: React.FC<ChatWindowProps> = ({ chatPartner, onBack }) => {
     queryFn: async () => {
       if (!currentUser) return [];
 
+      // Corrected 'or' filter string
       const { data, error } = await supabase
         .from('messages')
         .select('*')
-        .or(`(sender_id.eq.${currentUser.id}.and.receiver_id.eq.${chatPartner.id}),(sender_id.eq.${chatPartner.id}.and.receiver_id.eq.${currentUser.id})`)
+        .or(`sender_id.eq.${currentUser.id}.and.receiver_id.eq.${chatPartner.id},sender_id.eq.${chatPartner.id}.and.receiver_id.eq.${currentUser.id}`)
         .order('created_at', { ascending: true });
 
       if (error) {
