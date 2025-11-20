@@ -5,14 +5,40 @@ import ChatWindow from '@/components/ChatWindow';
 import { UserProfile } from '@/types/supabase';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useUser } from '@/hooks/use-user';
+import AvailableProfessionalsList from '@/components/AvailableProfessionalsList';
+import { Dialog, DialogTrigger } from '@/components/ui/dialog';
+import PaymentDialog from '@/components/PaymentDialog';
+import { showError } from '@/utils/toast';
 
 const Chat = () => {
   const [selectedChatPartner, setSelectedChatPartner] = useState<UserProfile | null>(null);
-  const { isLoading: userProfileLoading } = useUser();
+  const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
+  const [therapistToPayFor, setTherapistToPayFor] = useState<UserProfile | null>(null);
+  const { isLoading: userProfileLoading, userProfile: currentUserProfile } = useUser();
 
   const handleSelectChat = (partner: UserProfile) => {
-    // Allow selecting any partner from the conversation list
-    setSelectedChatPartner(partner);
+    if (partner.role === 'therapist') {
+      // If the selected partner is a therapist, initiate payment flow
+      setTherapistToPayFor(partner);
+      setIsPaymentDialogOpen(true);
+    } else {
+      // For volunteers or after successful payment, set as selected chat partner
+      setSelectedChatPartner(partner);
+    }
+  };
+
+  const handlePaymentSuccess = () => {
+    if (therapistToPayFor) {
+      setSelectedChatPartner(therapistToPayFor);
+      setIsPaymentDialogOpen(false);
+      setTherapistToPayFor(null);
+    }
+  };
+
+  const handlePaymentCancel = () => {
+    setIsPaymentDialogOpen(false);
+    setTherapistToPayFor(null);
+    showError("Payment cancelled. You cannot chat with a therapist without payment.");
   };
 
   if (userProfileLoading) {
@@ -45,14 +71,22 @@ const Chat = () => {
           {selectedChatPartner ? (
             <ChatWindow chatPartner={selectedChatPartner} onBack={() => setSelectedChatPartner(null)} />
           ) : (
-            <Card className="h-full flex items-center justify-center">
-              <CardContent className="text-center text-gray-600 dark:text-gray-300">
-                <p className="text-xl font-semibold">Select a conversation to continue.</p>
-              </CardContent>
-            </Card>
+            <AvailableProfessionalsList onSelectProfessional={handleSelectChat} />
           )}
         </div>
       </div>
+
+      {/* Payment Dialog */}
+      <Dialog open={isPaymentDialogOpen} onOpenChange={setIsPaymentDialogOpen}>
+        {therapistToPayFor && (
+          <PaymentDialog
+            therapistName={therapistToPayFor.username || 'Therapist'}
+            onPaymentSuccess={handlePaymentSuccess}
+            onClose={handlePaymentCancel}
+          />
+        )}
+      </Dialog>
+
       <MadeWithDyad />
     </div>
   );
