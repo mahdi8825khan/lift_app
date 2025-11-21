@@ -1,5 +1,6 @@
 import React from 'react';
 import NavigationBar from '@/components/NavigationBar';
+import Header from '@/components/Header'; // Import the new Header component
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface MainLayoutProps {
@@ -11,6 +12,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-gray-50 dark:bg-gray-950">
+      {/* Global Header */}
+      <Header />
+
       {/* Desktop Navigation */}
       {!isMobile && (
         <div className="hidden md:block">
@@ -19,7 +23,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       )}
 
       {/* Main Content Area */}
-      <main className="flex-1 p-4 pb-20 md:pb-4 md:ml-64"> {/* Added pb-20 for mobile to prevent content from being hidden by fixed nav */}
+      {/* Added pt-16 for header height, pb-20 for mobile nav, and ml-64 for desktop nav */}
+      <main className="flex-1 pt-16 p-4 pb-20 md:pb-4 md:ml-64">
         {children}
       </main>
 

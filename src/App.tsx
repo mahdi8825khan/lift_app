@@ -18,7 +18,7 @@ const AppContent = () => {
   const { loading } = useSupabase();
 
   if (loading) {
-    return <SplashScreen />;
+    return <SplashScreen logoSrc="/logo.svg" />; // Pass your logo path here
   }
 
   return (
