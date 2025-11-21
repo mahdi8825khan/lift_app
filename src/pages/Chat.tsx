@@ -116,7 +116,7 @@ const Chat = () => {
           )}
         </div>
       </div>
-      <MadeWithDyad />
+      
     </div>
   );
 };
