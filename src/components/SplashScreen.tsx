@@ -5,7 +5,7 @@ interface SplashScreenProps {
   appName?: string;
 }
 
-const SplashScreen: React.FC<SplashScreenProps> = ({ logoSrc = '/logo.svg', appName = 'LIFT' }) => {
+const SplashScreen: React.FC<SplashScreenProps> = ({ logoSrc = '/logo.png', appName = 'LIFT' }) => {
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600 text-white z-50">
       <img src={logoSrc} alt={`${appName} Logo`} className="h-32 w-32 animate-pulse" />
