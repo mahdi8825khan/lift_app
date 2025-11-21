@@ -2,14 +2,15 @@ import React, { useState } from 'react';
 import { MadeWithDyad } from '@/components/made-with-dyad';
 import ChatList from '@/components/ChatList';
 import ChatWindow from '@/components/ChatWindow';
-import { UserProfile, TherapistAccess } from '@/types/supabase'; // Import TherapistAccess
+import { UserProfile, TherapistAccess } from '@/types/supabase';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useUser } from '@/hooks/use-user';
 import AvailableProfessionalsList from '@/components/AvailableProfessionalsList';
 import { showError, showSuccess } from '@/utils/toast';
-import { useQuery } from '@tanstack/react-query'; // Import useQuery
+import { useQuery } from '@tanstack/react-query';
+import { useSupabase } from '@/components/SessionContextProvider'; // Added this import
 
-const ADMIN_USER_ID = import.meta.env.VITE_ADMIN_USER_ID; // Admin user ID from environment variables
+const ADMIN_USER_ID = import.meta.env.VITE_ADMIN_USER_ID;
 
 const Chat = () => {
   const [selectedChatPartner, setSelectedChatPartner] = useState<UserProfile | null>(null);
@@ -17,7 +18,6 @@ const Chat = () => {
   const { supabase, session } = useSupabase();
   const currentUserId = session?.user?.id;
 
-  // Fetch admin user profile
   const { data: adminUserProfile, isLoading: adminLoading, error: adminError } = useQuery<UserProfile | null>({
     queryKey: ['adminUserProfile', ADMIN_USER_ID],
     queryFn: async () => {
@@ -38,7 +38,6 @@ const Chat = () => {
     enabled: !!ADMIN_USER_ID,
   });
 
-  // Fetch user's therapist access records
   const { data: therapistAccess, isLoading: accessLoading, refetch: refetchTherapistAccess } = useQuery<TherapistAccess[]>({
     queryKey: ['therapistAccess', currentUserId],
     queryFn: async () => {
@@ -62,13 +61,11 @@ const Chat = () => {
     }
 
     if (partner.role === 'therapist') {
-      // Check if user already has access to this therapist
       const hasAccess = therapistAccess?.some(access => access.therapist_id === partner.id);
 
       if (hasAccess) {
         setSelectedChatPartner(partner);
       } else {
-        // If no access, redirect to admin chat for payment
         if (adminUserProfile) {
           setSelectedChatPartner(adminUserProfile);
           showSuccess(`Please chat with ${adminUserProfile.username || 'the admin'} to arrange payment for ${partner.username || 'this therapist'}.`);
@@ -77,7 +74,6 @@ const Chat = () => {
         }
       }
     } else {
-      // For volunteers or other users, proceed directly to chat
       setSelectedChatPartner(partner);
     }
   };
