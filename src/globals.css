@@ -13,8 +13,8 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 158 35% 27%; /* #2d604c */
-    --primary-foreground: 0 0% 98%; /* near white */
+    --primary: 255 30% 74%; /* #b6a8d4 - New primary color */
+    --primary-foreground: 222.2 47.4% 11.2%; /* dark blue-gray for contrast */
 
     --secondary: 255 30% 74%; /* #b6a8d4 */
     --secondary-foreground: 222.2 47.4% 11.2%; /* dark blue-gray */
@@ -32,12 +32,10 @@
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
 
-    --radius: 0.5rem;
-
     --sidebar-background: 0 0% 98%; /* light gray */
     --sidebar-foreground: 240 5.3% 26.1%; /* dark gray */
-    --sidebar-primary: 158 35% 27%; /* #2d604c */
-    --sidebar-primary-foreground: 0 0% 98%; /* white */
+    --sidebar-primary: 255 30% 74%; /* #b6a8d4 */
+    --sidebar-primary-foreground: 222.2 47.4% 11.2%; /* dark blue-gray */
     --sidebar-accent: 255 30% 74%; /* #b6a8d4 */
     --sidebar-accent-foreground: 222.2 47.4% 11.2%; /* dark text */
     --sidebar-border: 214.3 31.8% 91.4%;
@@ -54,8 +52,8 @@
     --popover: 222.2 84% 4.9%;
     --popover-foreground: 210 40% 98%;
 
-    --primary: 158 45% 40%; /* lighter green for dark mode */
-    --primary-foreground: 0 0% 98%;
+    --primary: 255 20% 50%; /* darker purple for dark mode */
+    --primary-foreground: 0 0% 98%; /* white */
 
     --secondary: 255 20% 50%; /* darker purple for dark mode */
     --secondary-foreground: 0 0% 98%;
@@ -75,7 +73,7 @@
 
     --sidebar-background: 222.2 84% 4.9%; /* dark blue-gray */
     --sidebar-foreground: 210 40% 98%; /* near white */
-    --sidebar-primary: 158 45% 40%; /* lighter green for dark mode */
+    --sidebar-primary: 255 20% 50%; /* darker purple for dark mode */
     --sidebar-primary-foreground: 0 0% 98%;
     --sidebar-accent: 255 20% 50%; /* darker purple for dark mode */
     --sidebar-accent-foreground: 0 0% 98%;
