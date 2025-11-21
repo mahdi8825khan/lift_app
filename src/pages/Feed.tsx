@@ -47,7 +47,7 @@ const Feed = () => {
 
   return (
     <div className="container mx-auto py-8">
-      <h1 className="text-4xl font-bold text-center mb-8 text-primary dark:text-primary-foreground">LIFT Feed</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-heading-color dark:text-heading-color">LIFT Feed</h1>
       <p className="text-center text-lg text-gray-600 dark:text-gray-300 mb-12">
         Welcome to your personalized feed. Share your thoughts and connect with others!
       </p>

@@ -13,10 +13,10 @@
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    --primary: 255 30% 74%; /* #b6a8d4 - New primary color */
-    --primary-foreground: 222.2 47.4% 11.2%; /* dark blue-gray for contrast */
+    --primary: 255 30% 74%; /* #b6a8d4 */
+    --primary-foreground: 0 0% 98%; /* white */
 
-    --secondary: 255 30% 74%; /* #2d604c */
+    --secondary: 255 30% 74%; /* #b6a8d4 */
     --secondary-foreground: 222.2 47.4% 11.2%; /* dark blue-gray */
 
     --muted: 210 40% 96.1%;
@@ -31,6 +31,8 @@
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
     --ring: 222.2 84% 4.9%;
+
+    --heading-color: 155 30% 27%; /* #2d604c */
 
     --sidebar-background: 0 0% 98%; /* light gray */
     --sidebar-foreground: 240 5.3% 26.1%; /* dark gray */
@@ -70,6 +72,8 @@
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
     --ring: 212.7 26.8% 83.9%;
+
+    --heading-color: 155 40% 60%; /* Lighter green for dark mode headings */
 
     --sidebar-background: 222.2 84% 4.9%; /* dark blue-gray */
     --sidebar-foreground: 210 40% 98%; /* near white */

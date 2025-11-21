@@ -75,7 +75,7 @@ const Profile = () => {
   if (!userProfile && session?.user) {
     return (
       <div className="container mx-auto py-8 text-center flex flex-col items-center justify-center min-h-[calc(100vh-100px)]">
-        <h1 className="text-4xl font-bold mb-4 text-primary dark:text-primary-foreground">Welcome!</h1>
+        <h1 className="text-4xl font-bold mb-4 text-heading-color dark:text-heading-color">Welcome!</h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 mb-8">
           It looks like you don't have a profile yet. Let's create one!
         </p>
@@ -106,7 +106,7 @@ const Profile = () => {
 
   return (
     <div className="container mx-auto py-8">
-      <h1 className="text-4xl font-bold text-center mb-8 text-primary dark:text-primary-foreground">Your Profile</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-heading-color dark:text-heading-color">Your Profile</h1>
       <p className="text-center text-lg text-gray-600 dark:text-gray-300 mb-12">
         Manage your profile and view your posts here.
       </p>
@@ -152,7 +152,7 @@ const Profile = () => {
         </CardContent>
       </Card>
 
-      <h2 className="text-3xl font-bold text-center mb-6 text-primary dark:text-primary-foreground">Your Posts</h2>
+      <h2 className="text-3xl font-bold text-center mb-6 text-heading-color dark:text-heading-color">Your Posts</h2>
       {postsLoading ? (
         <div className="text-center text-gray-600 dark:text-gray-300">Loading your posts...</div>
       ) : postsError ? (
