@@ -160,6 +160,45 @@ export interface Database {
           },
         ]
       }
+      comments: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          post_id: string
+          user_id: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          post_id: string
+          user_id: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          post_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "comments_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "comments_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "users"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
@@ -189,6 +228,7 @@ export type UserProfile = Database['public']['Tables']['users']['Row'];
 export type Post = Database['public']['Tables']['posts']['Row'];
 export type Message = Database['public']['Tables']['messages']['Row'];
 export type TherapistAccess = Database['public']['Tables']['therapist_access']['Row'];
+export type Comment = Database['public']['Tables']['comments']['Row']; // New Comment type
 
 // New type for chat list items to include the last message
 export type ChatListItem = UserProfile & {

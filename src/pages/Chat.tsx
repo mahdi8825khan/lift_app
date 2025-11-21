@@ -92,7 +92,7 @@ const Chat = () => {
 
   return (
     <div className="container mx-auto py-8 h-full flex flex-col">
-      <h1 className="text-4xl font-bold text-center mb-8 text-gray-900 dark:text-white">Chat with LIFT</h1>
+      <h1 className="text-4xl font-bold text-center mb-8 text-primary dark:text-primary-foreground">Chat with LIFT</h1>
       <p className="text-center text-lg text-gray-600 dark:text-gray-300 mb-12">
         Connect with volunteers for free or therapists for a fee.
       </p>
